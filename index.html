@@ -28,13 +28,57 @@
   <meta name="twitter:title" content="chris relyea &mdash; audio programmer // stanford ccrma">
   <meta name="twitter:description" content="Chris Relyea &mdash; audio programmer and MA student at Stanford CCRMA. Embedded audio and DSP research, JUCE plugins, physical modeling, and studio recording.">
   <meta name="twitter:image" content="https://www.chrisrelyea.dev/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Redaction+35&display=swap" rel="stylesheet">
   <style>
+    /* DejaVu Sans redrawn as raw 13px pixels, like unsmoothed Verdana */
+    @font-face {
+      font-family: 'Relic Sans';
+      src: url("fonts/relic-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Relic Sans';
+      src: url("fonts/relic-bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Relic Sans';
+      src: url("fonts/relic-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Relic Sans';
+      src: url("fonts/relic-bold-italic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      /* dark scrollbars, audio players and other browser controls */
+      color-scheme: dark;
+    }
+
     body {
+      background-color: #000;
+      color: #d6d6d6;
       font-family: Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+    }
+
+    a {
+      color: #e0a070;
     }
 
     img {
@@ -47,12 +91,11 @@
       padding: 40px 60px 34px;
       /* zoomed-in spectrogram under a dark purple scrim so the white title stays legible */
       background:
-        linear-gradient(to right, rgba(20, 0, 40, 0.75) 0%, rgba(20, 0, 40, 0.55) 55%, rgba(20, 0, 40, 0.4) 100%),
-        /* tiled by height (not stretched to the window width) so it stays sharp on wide
-           screens. The tile is the top half of the spectrogram (above the bright centre
-           line) plus a mirrored copy, so repeats are seamless; shown near native size so
-           it is not upscaled on retina displays */
-        url("spec-tile.jpg") 0 0 / auto 100% repeat-x;
+        linear-gradient(to right, rgba(20, 0, 40, 0.40) 0%, rgba(20, 0, 40, 0.40) 55%, rgba(20, 0, 40, 0.4) 100%),
+        /* 36px-tall pixelated copy of spec-tile.jpg, shown at 5x so each pixel is a
+           crisp 5px block. It is mirrored, so the horizontal repeats are seamless */
+        url("spec-tile-dithered.jpg") 0 0 / auto 180px repeat-x;
+      image-rendering: pixelated;
       background-color: rgb(40, 1, 47);
       color: white;
     }
@@ -64,14 +107,15 @@
     }
 
     .name {
-      font-size: 3em;
-      font-weight: bold;
+      font-family: 'Redaction 35', Georgia, serif;
+      font-size: 4em;
+      font-weight: normal;
       line-height: 1;
-      letter-spacing: -0.01em;
     }
 
     .tagline {
-      font-size: 1.2em;
+      font-family: 'Redaction 35', Georgia, serif;
+      font-size: 1.5em;
       color: #fff;
       /* keep the ticker's trailing space and stop it wrapping as it rotates */
       white-space: pre;
@@ -85,12 +129,15 @@
       width: 200px;
       padding: 30px 20px 30px 40px;
       box-sizing: border-box;
-      background-color: #ececec;
       /* only as tall as its own links, not stretched to the section's height */
       align-self: flex-start;
     }
 
     .content {
+      /* only sharp at 13px (or 26px), so keep all body text at that size */
+      font-family: 'Relic Sans', Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 20px;
       flex: 1;
       padding: 30px;
       box-sizing: border-box;
@@ -102,7 +149,21 @@
       margin-top: 0;
     }
 
-     .content h3 {
+    /* secondary details: dates, tools, credits, performers */
+    .meta {
+      color: #9a9a9a;
+    }
+
+    .content h3 {
+      /* more space above than below, so a heading sits with its own section */
+      margin: 1.3em 0 0.5em;
+      font-family: 'Redaction 35', Georgia, serif;
+      font-size: 28px;
+      font-weight: normal;
+      line-height: 1.1;
+    }
+
+    .content h3:first-child {
       margin-top: 0;
     }
 
@@ -119,17 +180,18 @@
       display: flex;
       align-items: flex-start;
       gap: 20px;
+      margin-bottom: 16px;
     }
 
     .bio-photo {
-      width: 120px;
+      width: 200px;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
     .bio-photo img {
-      max-width: none;
-      width: 160px;
+      /* native size: 1 image pixel = 1 CSS pixel, so the pixels stay even */
+      width: 200px;
+      image-rendering: pixelated;
       display: block;
     }
 
@@ -148,69 +210,141 @@
       flex-shrink: 0;
     }
 
-    .job p {
+    .job p,
+    .job ul {
       margin: 0;
+    }
+
+    /* hanging indent, so wrapped lines sit under the text and not the bullet */
+    .job ul {
+      padding-left: 14px;
     }
 
     /* project rows */
     .proj {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
+      align-items: flex-start;
+      gap: 20px;
       margin-bottom: 32px;
     }
 
+    .proj p {
+      flex: 1;
+      margin: 0;
+      /* lines the title's capitals up with the top of the image */
+      margin-top: -4px;
+    }
+
+    /* one width for every image, so the text columns line up down the page */
+    .proj > img,
     .stack {
+      width: 220px;
       flex-shrink: 0;
-      overflow: hidden;
-      border-radius: 4px;
     }
 
     .stack img {
       display: block;
+      width: 100%;
     }
 
     .rec {
       margin-bottom: 28px;
     }
     .rec-title {
-      font-size: 1.05em;
-    }
-    .rec-meta {
-      font-size: 0.85em;
-      color: #555;
-      margin: 3px 0 8px;
+      font-weight: bold;
     }
     .rec audio {
       width: 100%;
       max-width: 520px;
+      margin-top: 8px;
+    }
+
+    /* custom audio player, built by the script at the bottom of the page */
+    .player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 520px;
+      box-sizing: border-box;
+      margin-top: 8px;
+      padding: 7px 11px 7px 7px;
+      border: 1px solid #666;
+    }
+    .player button {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid #bdbdbd;
+      background: none;
+      color: #fff;
+      cursor: pointer;
+    }
+    .player button:hover {
+      border-color: #e0a070;
+      color: #e0a070;
+    }
+    .player svg {
+      display: block;
+      margin: auto;
+      fill: currentColor;
+    }
+    .player .wave {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+    }
+    .player canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    /* a real slider sits invisibly on the waveform, for dragging and keyboard use */
+    .player input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .player .wave:focus-within {
+      outline: 1px solid #fff;
+      outline-offset: 2px;
+    }
+    .player .time {
+      flex-shrink: 0;
+      min-width: 76px;
+      text-align: right;
+      color: #9a9a9a;
     }
 
     .nav-button {
       display: block;
       background: none;
-      border: none;
-      font-size: 1em;
-      font-family: inherit;
+      /* always takes up space, so the active outline doesn't shift the text */
+      border: 1px solid transparent;
+      font-size: 1.25em;
+      font-family: 'Redaction 35', Georgia, serif;
       text-align: left;
-      padding: 8px;
+      padding: 7px;
       cursor: pointer;
       width: 100%;
-      color: #333;
+      color: #bdbdbd;
       appearance: none;
       background-color: transparent;
     }
 
     .nav-button.active {
-      font-weight: bold;
-      background: #001f3f;
+      border-color: #bdbdbd;
       color: white;
     }
 
     .nav-button:hover {
-      font-weight: bold;
-      color: #003366;
+      color: #fff;
     }
 
     .nav-button.active:hover {
@@ -226,8 +360,9 @@
 
     .social-button {
       text-decoration: none;
-      font-weight: bold;
-      color: #333;
+      font-family: 'Redaction 35', Georgia, serif;
+      font-size: 1.15em;
+      color: #bdbdbd;
     }
 
     .social-button:hover {
@@ -241,11 +376,11 @@
       }
 
       .name {
-        font-size: 2.4em;
+        font-size: 3.2em;
       }
 
       .tagline {
-        font-size: 1em;
+        font-size: 1.15em;
       }
 
       .main {
@@ -263,7 +398,7 @@
       .nav-button {
         display: inline-block;
         width: auto;
-        padding: 8px 12px;
+        padding: 7px 11px;
       }
 
       .social-buttons {
@@ -290,8 +425,9 @@
         flex-direction: column-reverse;
       }
 
-      .stack {
-        width: auto !important;
+      .proj p {
+        flex: none;
+        margin-top: 0;
       }
     }
 
@@ -335,7 +471,7 @@
       <section id="about" class="active">
         <div class="bio">
           <div class="bio-photo">
-            <img src="me.jpg" alt="Chris Relyea" width="640" height="427">
+            <img src="pfp-dithered.jpg" alt="Chris Relyea" width="200" height="200">
           </div>
           <div>
             <p>Welcome! I'm Chris, a music technologist, computer scientist, synth nerd, and freelance french horn player. I'm from
@@ -359,14 +495,14 @@
   <p>
     <strong>Stanford University</strong><br>
     MA Music, Science & Technology<br>
-    2025 – 2027
+    <span class="meta">2025 – 2027</span>
   </p>
 
   <p>
     <strong>Boston University</strong><br>
     BA Computer Science<br>
     BM French Horn Performance<br>
-    2021 – 2025
+    <span class="meta">2021 – 2025</span>
   </p>
 
   <h3>Work Experience</h3>
@@ -374,54 +510,62 @@
 
   <div class="job">
     <img src="nintendo.jpeg" width="132" height="96" loading="lazy" decoding="async">
-    <p>
-      <strong>Audio Software Engineer Intern</strong> @ Nintendo Technology Development (NTD)<br>
-      Summer 2026<br>
-      • Audio firmware optimization for the Switch 2<br>
-    </p>
+    <div>
+      <p><strong>Audio Software Engineer Intern</strong> @ Nintendo Technology Development (NTD)<br>
+      <span class="meta">Summer 2026</span></p>
+      <ul>
+        <li>Audio firmware optimization for the Switch 2</li>
+      </ul>
+    </div>
   </div>
 
   <div class="job">
-    <img src="stellr.png" style="filter:invert(1);" width="132" height="81" loading="lazy" decoding="async">
-    <p>
-      <strong>Contract Software Developer</strong> @ <a href="https://www.stellraudio.com/" target="_blank">Stellr Audio Labs</a><br>
-      Apr 2026 – Present<br>
-      • Development for Ableton Live gamepad control application<br>
-      <i>Python, JavaScript</i>
-
-    </p>
+    <img src="stellr.png" width="132" height="81" loading="lazy" decoding="async">
+    <div>
+      <p><strong>Contract Software Developer</strong> @ <a href="https://www.stellraudio.com/" target="_blank">Stellr Audio Labs</a><br>
+      <span class="meta">Apr 2026 – Present</span></p>
+      <ul>
+        <li>Development for Ableton Live gamepad control application</li>
+      </ul>
+      <p class="meta"><i>Python, JavaScript</i></p>
+    </div>
   </div>
 
   <div class="job">
     <img src="ccrma.png" width="132" height="87" loading="lazy" decoding="async">
-    <p>
-      <strong>Research Assistant, Embedded Audio Developer</strong> @ Stanford University<br>
-      Oct 2025 – Present<br>
-      • DSP Bluetooth firmware development for a medical acoustic monitoring device in collaboration with Stanford Medicine/CCRMA<br>
-      <i>C, Nordic, Bluetooth LE</i>
-    </p>
+    <div>
+      <p><strong>Research Assistant, Embedded Audio Developer</strong> @ Stanford University<br>
+      <span class="meta">Oct 2025 – Present</span></p>
+      <ul>
+        <li>DSP Bluetooth firmware development for a medical acoustic monitoring device in collaboration with Stanford Medicine/CCRMA</li>
+      </ul>
+      <p class="meta"><i>C, Nordic, Bluetooth LE</i></p>
+    </div>
   </div>
 
   <div class="job">
     <img src="bose.jpg" width="132" height="53" loading="lazy" decoding="async">
-    <p>
-      <strong>Research and Development Engineer Intern</strong> @ Bose<br>
-      Summer 2025<br>
-      • Supporting Rapid Design Engineering team in prototyping future products<br>
-      <i>Swift, Python, Godot</i>
-    </p>
+    <div>
+      <p><strong>Research and Development Engineer Intern</strong> @ Bose<br>
+      <span class="meta">Summer 2025</span></p>
+      <ul>
+        <li>Supporting Rapid Design Engineering team in prototyping future products</li>
+      </ul>
+      <p class="meta"><i>Swift, Python, Godot</i></p>
+    </div>
   </div>
 
   <div class="job">
     <img src="ctpath.jpg" width="132" height="132" loading="lazy" decoding="async">
-    <p>
-      <strong>Data Pipeline Engineer</strong> @
-      <a href="https://www.ctpathways.com/">CommonTime Pathways</a><br>
-      2024 – 2025<br>
-      • Developed scalable web-scraping pipeline for higher education music program data collection<br>
-      • Implemented admin tools for data management<br>
-      <i>Python, JavaScript, TypeScript, HTML, Firebase</i>
-    </p>
+    <div>
+      <p><strong>Data Pipeline Engineer</strong> @ <a href="https://www.ctpathways.com/">CommonTime Pathways</a><br>
+      <span class="meta">2024 – 2025</span></p>
+      <ul>
+        <li>Developed scalable web-scraping pipeline for higher education music program data collection</li>
+        <li>Implemented admin tools for data management</li>
+      </ul>
+      <p class="meta"><i>Python, JavaScript, TypeScript, HTML, Firebase</i></p>
+    </div>
   </div>
 </section>
 
@@ -439,23 +583,22 @@
 
       Wearable device for real-time tracheal breath sound capture, developed in collaboration with Stanford Medicine and CCRMA.
       Writing Bluetooth audio firmware for continuous acoustic monitoring, and assisting with model training for automated breath sound detection and classification.<br>
-                              <i><b>(Research Leads: Chris Chafe, CCRMA and Dr. Matthew Muffly, Stanford Medicine)</b></i><br>
-
+      <i class="meta">Research Leads: Chris Chafe, CCRMA and Dr. Matthew Muffly, Stanford Medicine</i>
     </p>
-    <img src="tam1.jpg" alt="TAM wearable device" style="width:175px;" width="246" height="262" loading="lazy" decoding="async">
+    <img src="tam1.jpg" alt="TAM wearable device" width="246" height="262" loading="lazy" decoding="async">
   </div>
 
   <!-- 2: image left -->
   <div class="proj">
-    <img src="blowcoder1.png" alt="BlowCoder project" style="width:200px;" width="600" height="273" loading="lazy" decoding="async">
-    <p style="text-align:right;">
+    <img src="blowcoder1.png" alt="BlowCoder project" width="600" height="273" loading="lazy" decoding="async">
+    <p>
       <strong>BlowCoder</strong><br>
       An exploration of spectral analysis-based mouth cavity modeling for real-time control of expressive wind instrument synthesis. Built with Teensy microcontroller, sound design with Max/MSP. Plays like an EWI/vocoder hybrid. Initially completed for MUSIC 250A: Physical Interaction Design for 
       Music (Prof. Sasha Leitman), Spring 2026 at Stanford CCRMA. Currently being redesigned with a custom PCB and improved sensor array for more accurate mouth cavity modeling and enhanced playability.
     </p>
   </div>
 
-  <h3 style="margin-top:24px;">2026</h3>
+  <h3>2026</h3>
 
   <!-- 3: image right -->
   <div class="proj rev">
@@ -463,13 +606,13 @@
       <strong><a href="https://ccrma.stanford.edu/~relyea/256a/final/final/" target="_blank">ChUPTUNE</a></strong><br>
       A chiptune tracker and live sequencer written in the ChucK musical programming language, with five voices modeled on the NES audio chip (two pulse, triangle, noise, and DPCM samples) and editable pitch, volume, and pulse width envelopes. Songs can be arranged row by row or edited live as a loop, over background visuals. Watch the <a href="https://youtu.be/ry0R2e_eQ4k" target="_blank"><em>demo video</em></a>. Final project for MUSIC 256A: Music, Computing, Design (Prof. Ge Wang), Fall 2026 at Stanford CCRMA.
     </p>
-    <img src="chuptune.png" alt="ChUPTUNE tracker interface" style="width:250px;" width="600" height="453" loading="lazy" decoding="async">
+    <img src="chuptune.png" alt="ChUPTUNE tracker interface" width="600" height="453" loading="lazy" decoding="async">
   </div>
 
   <!-- 4: image left -->
   <div class="proj">
-    <img src="ocarina.png" alt="Ocarina Synthesizer" style="width:200px;" width="600" height="480" loading="lazy" decoding="async">
-    <p style="text-align:right;">
+    <img src="ocarina.png" alt="Ocarina Synthesizer" width="600" height="480" loading="lazy" decoding="async">
+    <p>
       <strong><a href="ocarina.mp4">Physical Modeling Ocarina Synthesizer</a></strong><br>
       Part of a research project investigating existing physical modeling techniques for wind instrument synthesis. An interactive JUCE application for full ocarina design and control with responsive animation and a sound synthesis pipeline based on air jets and a Helmholtz resonator. Final project for CS 448Z: Physically Based Animation and Sound at Stanford University (Prof. Doug James), Spring 2026.
     </p>
@@ -480,29 +623,28 @@
     <p>
       <strong><a href="422paper.pdf" target="_blank">Entropy Coding for Neural Audio Codec</a></strong><br>
 
-      Contribution to a group final project for MUSIC 422: Perceptual Audio Coding (Prof. Marina Bosi), Winter 2026 at Stanford CCRMA. Implemented an entropy coding module for a neural audio codec architecture based on prediction residuals, investigating the impact of different coding strategies on compression efficiency and audio quality. The project includes a listening test to evaluate perceptual differences between coding approaches.
-                  <br><i><b>(with: Niccolo Abate, Gabriel Soule, CCRMA)</b></i>
-
+      Contribution to a group final project for MUSIC 422: Perceptual Audio Coding (Prof. Marina Bosi), Winter 2026 at Stanford CCRMA. Implemented an entropy coding module for a neural audio codec architecture based on prediction residuals, investigating the impact of different coding strategies on compression efficiency and audio quality. The project includes a listening test to evaluate perceptual differences between coding approaches.<br>
+      <i class="meta">With: Niccolo Abate, Gabriel Soule, CCRMA</i>
     </p>
-    <div class="stack" style="width:250px;">
-      <img src="listeningtest.png" alt="Listening Test" style="width:250px;" width="600" height="363" loading="lazy" decoding="async">
-      <img src="422spec.png" alt="Spectrogram" style="width:250px;" width="546" height="344" loading="lazy" decoding="async">
+    <div class="stack">
+      <img src="listeningtest.png" alt="Listening Test" width="600" height="363" loading="lazy" decoding="async">
+      <img src="422spec.png" alt="Spectrogram" width="546" height="344" loading="lazy" decoding="async">
     </div>
   </div>
 
   <!-- 6: image left -->
   <div class="proj">
-    <div class="stack" style="width:225px;">
-      <img src="rhythm.png" alt="Rhythm" style="width:225px;" width="600" height="207" loading="lazy" decoding="async">
-      <img src="samples.png" alt="Samples" style="width:225px;" width="370" height="135" loading="lazy" decoding="async">
+    <div class="stack">
+      <img src="rhythm.png" alt="Rhythm" width="600" height="207" loading="lazy" decoding="async">
+      <img src="samples.png" alt="Samples" width="370" height="135" loading="lazy" decoding="async">
     </div>
-    <p style="text-align:right;">
+    <p>
       <strong><a href="251paper.pdf" target="_blank">Psychoacoustics of Humanization for Sample-Based Drum Grooves</a></strong><br>
       Research study examining the psychoacoustic factors that contribute to perceived humanization in sample-based drum programming. Studies the roles of timing microvariations, velocity nuance, and spectral consistency in distinguishing machine-quantized grooves from human performances. Completed for MUSIC 251: Psychophysics and Music Cognition (Prof. Takako Fujioka), Winter 2026 at Stanford CCRMA.
     </p>
   </div>
 
-  <h3 style="margin-top:24px;">2025</h3>
+  <h3>2025</h3>
 
   <!-- 7: image right -->
   <div class="proj rev">
@@ -510,13 +652,13 @@
       <strong><a href="https://ccrma.stanford.edu/~relyea/220a/fp/index.html" target="_blank">"ChucKed-On Bach"</a></strong><br>
       A project with the ChucK programming language to sequence MIDI files of multi-part Bach compositions. Inspired by Wendy Carlos' "Switched-On Bach." Completed as a final project for MUSIC 220A: Fundamentals of Computer-Generated Sound (Prof. Chris Chafe), Fall 2025 at Stanford CCRMA.
     </p>
-    <img src="bach.png" alt="ChucKed On Bach project" style="width:200px;" width="600" height="461" loading="lazy" decoding="async">
+    <img src="bach.png" alt="ChucKed On Bach project" width="600" height="461" loading="lazy" decoding="async">
   </div>
 
   <!-- 8: image left -->
   <div class="proj">
-    <img src="fxnet1.png" alt="FXNet project image" style="width:250px;" width="588" height="378" loading="lazy" decoding="async">
-    <p style="text-align:right;">
+    <img src="fxnet1.png" alt="FXNet project image" width="588" height="378" loading="lazy" decoding="async">
+    <p>
       <strong><a href="https://colab.research.google.com/drive/1uyONUl9P51PuvWyRXfuVWNhOHDrXrdf7">FXNet: CNN for Audio Effects</a></strong><br>
       Final project for DS 340: Intro to Machine Learning and AI at Boston University, Spring 2025. An audio ML
       experiment which can label clips of various musical instruments based on
@@ -534,15 +676,15 @@
       Allows the user control over which MIDI event is triggered by each fret button. Planned work includes revamped UI
       and support for more controllers.
     </p>
-    <img src="midihero.png" alt="MidiHero project image" style="width:200px;" width="600" height="446" loading="lazy" decoding="async">
+    <img src="midihero.png" alt="MidiHero project image" width="600" height="446" loading="lazy" decoding="async">
   </div>
 
-  <h3 style="margin-top:24px;">2024</h3>
+  <h3>2024</h3>
 
   <!-- 10: image left -->
   <div class="proj">
-    <img src="alf.png" alt="ALF project image" style="width:200px;" width="600" height="395" loading="lazy" decoding="async">
-    <p style="text-align:right;">
+    <img src="alf.png" alt="ALF project image" width="600" height="395" loading="lazy" decoding="async">
+    <p>
       <strong><a href=https://github.com/chrisrelyea/ALF>All-Purpose Lofi Facilitator (ALF)</a></strong><br>
       JUCE VST/AU plugin for "lofi" effects, simulating physical audio formats. This was undertaken as a personal
       research project and presented for admission into music technology
@@ -552,7 +694,7 @@
     </p>
   </div>
 
-  <h3 style="margin-top:24px;">2023</h3>
+  <h3>2023</h3>
 
   <!-- 11: image right -->
   <div class="proj rev">
@@ -563,16 +705,15 @@
       assistant. The user can take a picture of a physical album and will be provided
       with the Spotify listing, accomplished via an API chain which includes Google Cloud Vision. The Kotlin-based app
       also includes a store locator map and "my list" tool for the user's personal collection of records.<br>
-            <i><b>(with: Jonah Musher-Eizenman, Wai Lun Mak, Boston University)</b></i>
-
+      <i class="meta">With: Jonah Musher-Eizenman, Wai Lun Mak, Boston University</i>
     </p>
-    <img src="spin.jpeg" alt="Spin project image" style="width:250px;" width="600" height="371" loading="lazy" decoding="async">
+    <img src="spin.jpeg" alt="Spin project image" width="600" height="371" loading="lazy" decoding="async">
   </div>
 
   <!-- 12: image left -->
   <div class="proj">
-    <img src="drummer.png" alt="PyDrummer project image" style="width:225px;" width="600" height="300" loading="lazy" decoding="async">
-    <p style="text-align:right;">
+    <img src="drummer.png" alt="PyDrummer project image" width="600" height="300" loading="lazy" decoding="async">
+    <p>
       <strong><a href=https://github.com/chrisrelyea/pydrummer>PyDrummer</a></strong><br>
       Simple drum machine made with Python and the Pygame library. 16 beats, three sounds, adjustable BPM.
     </p>
@@ -587,12 +728,11 @@
 <p>I make electronic/synthwave music online and post it under the name CER. Right now, most of it is kept on <a href= https://soundcloud.com/cermakesmusic>SoundCloud</a>:</p>
 
 <iframe width="100%" height="200" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2286508637&color=%234058a4&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/cermakesmusic" title="CER" target="_blank" style="color: #cccccc; text-decoration: none;">CER</a> · <a href="https://soundcloud.com/cermakesmusic/0319v1" title="0319 sketch" target="_blank" style="color: #cccccc; text-decoration: none;">0319 sketch</a></div>
-<p>I also post some music-related things on my <a href=https://www.instagram.com/cersynths>Instagram page</a></p>
-<br>
+<p>I also post some music-related things on my <a href=https://www.instagram.com/cersynths>Instagram page</a>.</p>
 <p>A more organized release on other streaming services is coming soon.</p>
 
         <h3>Coursework</h3>
-<p><i>interruption</i></p>
+<p><strong><i>interruption</i></strong></p>
 
 <iframe width="100%" height="200" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2167323030&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/christopher-relyea-765048668" title="Christopher Relyea" target="_blank" style="color: #cccccc; text-decoration: none;">Christopher Relyea</a> · <a href="https://soundcloud.com/christopher-relyea-765048668/interruption" title="interruption" target="_blank" style="color: #cccccc; text-decoration: none;">interruption</a></div>
 <p>A work in 5.1 created and mixed with Pro Tools completed as a final project for MT435: Composing with Electronic Sounds and Computers at Boston University, Spring 2025.</p>
@@ -610,9 +750,9 @@
 
         <div class="rec">
           <div class="rec-title">Gustav Schreck &mdash; <i>Bassoon Sonata</i>, Op. 9 (1887), mvt. 1, Allegro ma non troppo</div>
-          <div class="rec-meta">Teddy Zhang, bassoon &middot; Kwiyoum Lee, piano &middot; 6:04</div>
-          <div class="rec-meta">CCRMA recording studio</div>
-          <audio controls preload="metadata">
+          <div class="meta">Teddy Zhang, bassoon &middot; Kwiyoum Lee, piano &middot; 6:04</div>
+          <div class="meta">CCRMA recording studio</div>
+          <audio data-peaks="9ikognjeggihjdiqjmrqnuobbecceic97fjegclpmoookqloolf47a86dhlgjkjqvrvwxzrsf636ghjagilnpustwpne6hgmhhhceabbhfg8fhiknmjllqrqpnlghrh920" controls preload="metadata">
             <source src="recordings/bassoon1.mp3" type="audio/mpeg">
             Your browser does not support audio playback.
             <a href="recordings/bassoon1.mp3">Download &ldquo;Bassoon Sonata, Op. 9, mvt. 2&rdquo; (mp3)</a>
@@ -621,9 +761,9 @@
 
         <div class="rec">
           <div class="rec-title">Claude Debussy &mdash; <i>&Eacute;tude No. 8, &ldquo;pour les agr&eacute;ments&rdquo;</i></div>
-          <div class="rec-meta">Simon Blanch, piano &middot; 5:00</div>
-          <div class="rec-meta">CCRMA recording studio</div>
-          <audio controls preload="metadata">
+          <div class="meta">Simon Blanch, piano &middot; 5:00</div>
+          <div class="meta">CCRMA recording studio</div>
+          <audio data-peaks="018565gd5359a946833gca65774597aa8d954de67898lekkosd55877547cgityn69abph84359cbecaklgnjclhlxo7dc89954226469i95699956824diwze3221100" controls preload="metadata">
             <source src="recordings/etude-8.mp3" type="audio/mpeg">
             Your browser does not support audio playback.
             <a href="recordings/etude-8.mp3">Download &ldquo;Étude No. 8&rdquo; (mp3)</a>
@@ -632,9 +772,9 @@
 
         <div class="rec">
           <div class="rec-title">Marmalade &mdash; <i>Voyage In Love</i></div>
-          <div class="rec-meta">Band's original composition &middot; Student group at Stanford University &middot; 4:01</div>
-          <div class="rec-meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
-          <audio controls preload="metadata">
+          <div class="meta">Band's original composition &middot; Student group at Stanford University &middot; 4:01</div>
+          <div class="meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
+          <audio data-peaks="bgighljkmojfdeeimlgjiekptsssrsrqrxttssrtuqtussvtusrpqrrqrrrtrstttustvvvsussuuvsvuutpgcgbgqvsvxzywyurvrtuvtxzvuyuzwxvsiqjgffhdc7421" controls preload="metadata">
             <source src="recordings/voyage.mp3" type="audio/mpeg">
             Your browser does not support audio playback.
             <a href="recordings/voyage.mp3">Download &ldquo;Voyage In Love&rdquo; (mp3)</a>
@@ -643,9 +783,9 @@
 
         <div class="rec">
           <div class="rec-title">Antti &amp; the Tastebuds &mdash; <i>Down to the Waterline</i></div>
-          <div class="rec-meta">Dire Straits cover &middot; Student group at Stanford University &middot; 4:47</div>
-          <div class="rec-meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
-          <audio controls preload="metadata">
+          <div class="meta">Dire Straits cover &middot; Student group at Stanford University &middot; 4:47</div>
+          <div class="meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
+          <audio data-peaks="0d5773c678281864219mnonkoypnsqkurspnronrqnurprplkmlkpssovsptsuuolllmpnkpmqnppnpquyvpwvqwvzzuqoqqqoqpmnlnmlnmmia5210000000000000000" controls preload="metadata">
             <source src="recordings/waterline.mp3" type="audio/mpeg">
             Your browser does not support audio playback.
             <a href="recordings/waterline.mp3">Download &ldquo;Down to the Waterline&rdquo; (mp3)</a>
@@ -713,6 +853,88 @@
       };
       setTimeout(tick, PAUSE);  // the page starts in the original position, so hold first
     }
+
+    // custom audio players. The plain <audio controls> stays as the fallback if
+    // this script does not run or a file fails to load.
+    const players = document.querySelectorAll('.rec audio');
+    const ICONS = {
+      play: 'M2 0h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2z',
+      pause: 'M1 0h4v14h-4zM8 0h4v14h-4z',
+    };
+    const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+    players.forEach(audio => {
+      const title = audio.closest('.rec').querySelector('.rec-title').textContent;
+      const peaks = [...audio.dataset.peaks].map(c => parseInt(c, 36) / 35);
+
+      const box = document.createElement('div');
+      box.className = 'player';
+      box.innerHTML =
+        '<button type="button"><svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><path/></svg></button>' +
+        '<div class="wave"><canvas></canvas><input type="range" min="0" max="1000" value="0"></div>' +
+        '<div class="time"></div>';
+      const [button, icon, canvas, seek, time] =
+        ['button', 'path', 'canvas', 'input', '.time'].map(q => box.querySelector(q));
+      seek.setAttribute('aria-label', 'Seek: ' + title);
+
+      const length = () => Number.isFinite(audio.duration) ? audio.duration : 0;
+
+      function draw() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w) return;  // the recording section is hidden
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const bars = Math.floor(w / 4);  // 3px bar, 1px gap, heights in 4px steps
+        const played = length() ? audio.currentTime / length() : 0;
+        for (let i = 0; i < bars; i++) {
+          const height = Math.max(1, Math.round(peaks[Math.floor(i / bars * peaks.length)] * h / 4)) * 4;
+          ctx.fillStyle = i / bars < played ? '#fff' : '#666';
+          ctx.fillRect(i * 4, h - height, 3, height);
+        }
+      }
+
+      function update() {
+        icon.setAttribute('d', audio.paused ? ICONS.play : ICONS.pause);
+        button.setAttribute('aria-label', (audio.paused ? 'Play: ' : 'Pause: ') + title);
+        const total = length();
+        seek.value = total ? audio.currentTime / total * 1000 : 0;
+        time.textContent = clock(audio.currentTime) + ' / ' + (total ? clock(total) : '-:--');
+        seek.setAttribute('aria-valuetext', time.textContent);
+        draw();
+      }
+
+      button.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+      seek.addEventListener('input', () => {
+        if (length()) audio.currentTime = seek.value / 1000 * length();
+      });
+      // arrow keys move 5 seconds
+      seek.addEventListener('keydown', e => {
+        const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+        if (!step || !length()) return;
+        e.preventDefault();
+        audio.currentTime = Math.min(length(), Math.max(0, audio.currentTime + step));
+      });
+      audio.addEventListener('play', () => {
+        players.forEach(other => { if (other !== audio) other.pause(); });
+      });
+      ['play', 'pause', 'ended', 'timeupdate', 'seeked', 'loadedmetadata', 'durationchange']
+        .forEach(name => audio.addEventListener(name, update));
+      audio.querySelector('source').addEventListener('error', () => {
+        box.remove();
+        audio.controls = true;
+      });
+
+      audio.controls = false;
+      audio.after(box);
+      new ResizeObserver(draw).observe(canvas);
+      update();
+    });
   </script>
 
 </body>
