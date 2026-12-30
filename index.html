@@ -78,7 +78,7 @@
     }
 
     a {
-      color: #e0a070;
+      color: #fff;
     }
 
     img {
@@ -94,7 +94,7 @@
         linear-gradient(to right, rgba(20, 0, 40, 0.40) 0%, rgba(20, 0, 40, 0.40) 55%, rgba(20, 0, 40, 0.4) 100%),
         /* 36px-tall pixelated copy of spec-tile.jpg, shown at 5x so each pixel is a
            crisp 5px block. It is mirrored, so the horizontal repeats are seamless */
-        url("spec-tile-dithered.jpg") 0 0 / auto 180px repeat-x;
+        url("images/spec-tile-dithered.jpg") 0 0 / auto 180px repeat-x;
       image-rendering: pixelated;
       background-color: rgb(40, 1, 47);
       color: white;
@@ -157,8 +157,8 @@
     .content h3 {
       /* more space above than below, so a heading sits with its own section */
       margin: 1.3em 0 0.5em;
-      font-family: 'Redaction 35', Georgia, serif;
-      font-size: 28px;
+      font-family: 'Relic Sans', Verdana, sans-serif;
+      font-size: 23px;
       font-weight: normal;
       line-height: 1.1;
     }
@@ -281,8 +281,8 @@
       cursor: pointer;
     }
     .player button:hover {
-      border-color: #e0a070;
-      color: #e0a070;
+      border-color: #fff;
+      color: #fff;
     }
     .player svg {
       display: block;
@@ -325,12 +325,13 @@
     .nav-button {
       display: block;
       background: none;
-      /* always takes up space, so the active outline doesn't shift the text */
-      border: 1px solid transparent;
+      border: none;
+      /* anchor for the active marker */
+      position: relative;
       font-size: 1.25em;
       font-family: 'Redaction 35', Georgia, serif;
       text-align: left;
-      padding: 7px;
+      padding: 8px;
       cursor: pointer;
       width: 100%;
       color: #bdbdbd;
@@ -339,8 +340,14 @@
     }
 
     .nav-button.active {
-      border-color: #bdbdbd;
       color: white;
+    }
+
+    /* hangs to the left of the text, so nothing shifts when the selection moves */
+    .nav-button.active::before {
+      content: ">";
+      position: absolute;
+      left: -10px;
     }
 
     .nav-button:hover {
@@ -398,7 +405,12 @@
       .nav-button {
         display: inline-block;
         width: auto;
-        padding: 7px 11px;
+        padding: 8px 12px 8px 20px;
+      }
+
+      /* buttons sit side by side here, so the marker goes inside its own button */
+      .nav-button.active::before {
+        left: 4px;
       }
 
       .social-buttons {
@@ -471,7 +483,7 @@
       <section id="about" class="active">
         <div class="bio">
           <div class="bio-photo">
-            <img src="pfp-dithered.jpg" alt="Chris Relyea" width="200" height="200">
+            <img src="images/pfp-dithered.jpg" alt="Chris Relyea" width="200" height="200">
           </div>
           <div>
             <p>Welcome! I'm Chris, a music technologist, computer scientist, synth nerd, and freelance french horn player. I'm from
@@ -509,54 +521,55 @@
 
 
   <div class="job">
-    <img src="nintendo.jpeg" width="132" height="96" loading="lazy" decoding="async">
+    <img src="images/nintendo.jpeg" width="132" height="96" loading="lazy" decoding="async">
     <div>
       <p><strong>Audio Software Engineer Intern</strong> @ Nintendo Technology Development (NTD)<br>
       <span class="meta">Summer 2026</span></p>
       <ul>
         <li>Audio firmware optimization for the Switch 2</li>
       </ul>
+      <p class="meta">C++, Arm, audio DSP</p>
     </div>
   </div>
 
   <div class="job">
-    <img src="stellr.png" width="132" height="81" loading="lazy" decoding="async">
+    <img src="images/stellr.png" width="132" height="81" loading="lazy" decoding="async">
     <div>
       <p><strong>Contract Software Developer</strong> @ <a href="https://www.stellraudio.com/" target="_blank">Stellr Audio Labs</a><br>
       <span class="meta">Apr 2026 – Present</span></p>
       <ul>
         <li>Development for Ableton Live gamepad control application</li>
       </ul>
-      <p class="meta"><i>Python, JavaScript</i></p>
+      <p class="meta">Python, JavaScript</p>
     </div>
   </div>
 
   <div class="job">
-    <img src="ccrma.png" width="132" height="87" loading="lazy" decoding="async">
+    <img src="images/ccrma.png" width="132" height="87" loading="lazy" decoding="async">
     <div>
       <p><strong>Research Assistant, Embedded Audio Developer</strong> @ Stanford University<br>
       <span class="meta">Oct 2025 – Present</span></p>
       <ul>
         <li>DSP Bluetooth firmware development for a medical acoustic monitoring device in collaboration with Stanford Medicine/CCRMA</li>
       </ul>
-      <p class="meta"><i>C, Nordic, Bluetooth LE</i></p>
+      <p class="meta">C, Nordic, Bluetooth LE</p>
     </div>
   </div>
 
   <div class="job">
-    <img src="bose.jpg" width="132" height="53" loading="lazy" decoding="async">
+    <img src="images/bose.jpg" width="132" height="53" loading="lazy" decoding="async">
     <div>
       <p><strong>Research and Development Engineer Intern</strong> @ Bose<br>
       <span class="meta">Summer 2025</span></p>
       <ul>
         <li>Supporting Rapid Design Engineering team in prototyping future products</li>
       </ul>
-      <p class="meta"><i>Swift, Python, Godot</i></p>
+      <p class="meta">Swift, Python, Godot</p>
     </div>
   </div>
 
   <div class="job">
-    <img src="ctpath.jpg" width="132" height="132" loading="lazy" decoding="async">
+    <img src="images/ctpath.jpg" width="132" height="132" loading="lazy" decoding="async">
     <div>
       <p><strong>Data Pipeline Engineer</strong> @ <a href="https://www.ctpathways.com/">CommonTime Pathways</a><br>
       <span class="meta">2024 – 2025</span></p>
@@ -564,7 +577,7 @@
         <li>Developed scalable web-scraping pipeline for higher education music program data collection</li>
         <li>Implemented admin tools for data management</li>
       </ul>
-      <p class="meta"><i>Python, JavaScript, TypeScript, HTML, Firebase</i></p>
+      <p class="meta">Python, JavaScript, TypeScript, HTML, Firebase</p>
     </div>
   </div>
 </section>
@@ -585,12 +598,12 @@
       Writing Bluetooth audio firmware for continuous acoustic monitoring, and assisting with model training for automated breath sound detection and classification.<br>
       <i class="meta">Research Leads: Chris Chafe, CCRMA and Dr. Matthew Muffly, Stanford Medicine</i>
     </p>
-    <img src="tam1.jpg" alt="TAM wearable device" width="246" height="262" loading="lazy" decoding="async">
+    <img src="images/tam1.jpg" alt="TAM wearable device" width="246" height="262" loading="lazy" decoding="async">
   </div>
 
   <!-- 2: image left -->
   <div class="proj">
-    <img src="blowcoder1.png" alt="BlowCoder project" width="600" height="273" loading="lazy" decoding="async">
+    <img src="images/blowcoder1.png" alt="BlowCoder project" width="600" height="273" loading="lazy" decoding="async">
     <p>
       <strong>BlowCoder</strong><br>
       An exploration of spectral analysis-based mouth cavity modeling for real-time control of expressive wind instrument synthesis. Built with Teensy microcontroller, sound design with Max/MSP. Plays like an EWI/vocoder hybrid. Initially completed for MUSIC 250A: Physical Interaction Design for 
@@ -606,12 +619,12 @@
       <strong><a href="https://ccrma.stanford.edu/~relyea/256a/final/final/" target="_blank">ChUPTUNE</a></strong><br>
       A chiptune tracker and live sequencer written in the ChucK musical programming language, with five voices modeled on the NES audio chip (two pulse, triangle, noise, and DPCM samples) and editable pitch, volume, and pulse width envelopes. Songs can be arranged row by row or edited live as a loop, over background visuals. Watch the <a href="https://youtu.be/ry0R2e_eQ4k" target="_blank"><em>demo video</em></a>. Final project for MUSIC 256A: Music, Computing, Design (Prof. Ge Wang), Fall 2026 at Stanford CCRMA.
     </p>
-    <img src="chuptune.png" alt="ChUPTUNE tracker interface" width="600" height="453" loading="lazy" decoding="async">
+    <img src="images/chuptune.png" alt="ChUPTUNE tracker interface" width="600" height="453" loading="lazy" decoding="async">
   </div>
 
   <!-- 4: image left -->
   <div class="proj">
-    <img src="ocarina.png" alt="Ocarina Synthesizer" width="600" height="480" loading="lazy" decoding="async">
+    <img src="images/ocarina.png" alt="Ocarina Synthesizer" width="600" height="480" loading="lazy" decoding="async">
     <p>
       <strong><a href="ocarina.mp4">Physical Modeling Ocarina Synthesizer</a></strong><br>
       Part of a research project investigating existing physical modeling techniques for wind instrument synthesis. An interactive JUCE application for full ocarina design and control with responsive animation and a sound synthesis pipeline based on air jets and a Helmholtz resonator. Final project for CS 448Z: Physically Based Animation and Sound at Stanford University (Prof. Doug James), Spring 2026.
@@ -627,16 +640,16 @@
       <i class="meta">With: Niccolo Abate, Gabriel Soule, CCRMA</i>
     </p>
     <div class="stack">
-      <img src="listeningtest.png" alt="Listening Test" width="600" height="363" loading="lazy" decoding="async">
-      <img src="422spec.png" alt="Spectrogram" width="546" height="344" loading="lazy" decoding="async">
+      <img src="images/listeningtest.png" alt="Listening Test" width="600" height="363" loading="lazy" decoding="async">
+      <img src="images/422spec.png" alt="Spectrogram" width="546" height="344" loading="lazy" decoding="async">
     </div>
   </div>
 
   <!-- 6: image left -->
   <div class="proj">
     <div class="stack">
-      <img src="rhythm.png" alt="Rhythm" width="600" height="207" loading="lazy" decoding="async">
-      <img src="samples.png" alt="Samples" width="370" height="135" loading="lazy" decoding="async">
+      <img src="images/rhythm.png" alt="Rhythm" width="600" height="207" loading="lazy" decoding="async">
+      <img src="images/samples.png" alt="Samples" width="370" height="135" loading="lazy" decoding="async">
     </div>
     <p>
       <strong><a href="251paper.pdf" target="_blank">Psychoacoustics of Humanization for Sample-Based Drum Grooves</a></strong><br>
@@ -652,12 +665,12 @@
       <strong><a href="https://ccrma.stanford.edu/~relyea/220a/fp/index.html" target="_blank">"ChucKed-On Bach"</a></strong><br>
       A project with the ChucK programming language to sequence MIDI files of multi-part Bach compositions. Inspired by Wendy Carlos' "Switched-On Bach." Completed as a final project for MUSIC 220A: Fundamentals of Computer-Generated Sound (Prof. Chris Chafe), Fall 2025 at Stanford CCRMA.
     </p>
-    <img src="bach.png" alt="ChucKed On Bach project" width="600" height="461" loading="lazy" decoding="async">
+    <img src="images/bach.png" alt="ChucKed On Bach project" width="600" height="461" loading="lazy" decoding="async">
   </div>
 
   <!-- 8: image left -->
   <div class="proj">
-    <img src="fxnet1.png" alt="FXNet project image" width="588" height="378" loading="lazy" decoding="async">
+    <img src="images/fxnet1.png" alt="FXNet project image" width="588" height="378" loading="lazy" decoding="async">
     <p>
       <strong><a href="https://colab.research.google.com/drive/1uyONUl9P51PuvWyRXfuVWNhOHDrXrdf7">FXNet: CNN for Audio Effects</a></strong><br>
       Final project for DS 340: Intro to Machine Learning and AI at Boston University, Spring 2025. An audio ML
@@ -676,14 +689,14 @@
       Allows the user control over which MIDI event is triggered by each fret button. Planned work includes revamped UI
       and support for more controllers.
     </p>
-    <img src="midihero.png" alt="MidiHero project image" width="600" height="446" loading="lazy" decoding="async">
+    <img src="images/midihero.png" alt="MidiHero project image" width="600" height="446" loading="lazy" decoding="async">
   </div>
 
   <h3>2024</h3>
 
   <!-- 10: image left -->
   <div class="proj">
-    <img src="alf.png" alt="ALF project image" width="600" height="395" loading="lazy" decoding="async">
+    <img src="images/alf.png" alt="ALF project image" width="600" height="395" loading="lazy" decoding="async">
     <p>
       <strong><a href=https://github.com/chrisrelyea/ALF>All-Purpose Lofi Facilitator (ALF)</a></strong><br>
       JUCE VST/AU plugin for "lofi" effects, simulating physical audio formats. This was undertaken as a personal
@@ -707,12 +720,12 @@
       also includes a store locator map and "my list" tool for the user's personal collection of records.<br>
       <i class="meta">With: Jonah Musher-Eizenman, Wai Lun Mak, Boston University</i>
     </p>
-    <img src="spin.jpeg" alt="Spin project image" width="600" height="371" loading="lazy" decoding="async">
+    <img src="images/spin.jpeg" alt="Spin project image" width="600" height="371" loading="lazy" decoding="async">
   </div>
 
   <!-- 12: image left -->
   <div class="proj">
-    <img src="drummer.png" alt="PyDrummer project image" width="600" height="300" loading="lazy" decoding="async">
+    <img src="images/drummer.png" alt="PyDrummer project image" width="600" height="300" loading="lazy" decoding="async">
     <p>
       <strong><a href=https://github.com/chrisrelyea/pydrummer>PyDrummer</a></strong><br>
       Simple drum machine made with Python and the Pygame library. 16 beats, three sounds, adjustable BPM.
@@ -750,7 +763,7 @@
 
         <div class="rec">
           <div class="rec-title">Gustav Schreck &mdash; <i>Bassoon Sonata</i>, Op. 9 (1887), mvt. 1, Allegro ma non troppo</div>
-          <div class="meta">Teddy Zhang, bassoon &middot; Kwiyoum Lee, piano &middot; 6:04</div>
+          <div class="meta">Teddy Zhang, bassoon &middot; Kwiyoum Lee, piano</div>
           <div class="meta">CCRMA recording studio</div>
           <audio data-peaks="9ikognjeggihjdiqjmrqnuobbecceic97fjegclpmoookqloolf47a86dhlgjkjqvrvwxzrsf636ghjagilnpustwpne6hgmhhhceabbhfg8fhiknmjllqrqpnlghrh920" controls preload="metadata">
             <source src="recordings/bassoon1.mp3" type="audio/mpeg">
@@ -761,7 +774,7 @@
 
         <div class="rec">
           <div class="rec-title">Claude Debussy &mdash; <i>&Eacute;tude No. 8, &ldquo;pour les agr&eacute;ments&rdquo;</i></div>
-          <div class="meta">Simon Blanch, piano &middot; 5:00</div>
+          <div class="meta">Simon Blanch, piano</div>
           <div class="meta">CCRMA recording studio</div>
           <audio data-peaks="018565gd5359a946833gca65774597aa8d954de67898lekkosd55877547cgityn69abph84359cbecaklgnjclhlxo7dc89954226469i95699956824diwze3221100" controls preload="metadata">
             <source src="recordings/etude-8.mp3" type="audio/mpeg">
@@ -772,7 +785,7 @@
 
         <div class="rec">
           <div class="rec-title">Marmalade &mdash; <i>Voyage In Love</i></div>
-          <div class="meta">Band's original composition &middot; Student group at Stanford University &middot; 4:01</div>
+          <div class="meta">Band's original composition &middot; Student group at Stanford University</div>
           <div class="meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
           <audio data-peaks="bgighljkmojfdeeimlgjiekptsssrsrqrxttssrtuqtussvtusrpqrrqrrrtrstttustvvvsussuuvsvuutpgcgbgqvsvxzywyurvrtuvtxzvuyuzwxvsiqjgffhdc7421" controls preload="metadata">
             <source src="recordings/voyage.mp3" type="audio/mpeg">
@@ -783,7 +796,7 @@
 
         <div class="rec">
           <div class="rec-title">Antti &amp; the Tastebuds &mdash; <i>Down to the Waterline</i></div>
-          <div class="meta">Dire Straits cover &middot; Student group at Stanford University &middot; 4:47</div>
+          <div class="meta">Dire Straits cover &middot; Student group at Stanford University</div>
           <div class="meta">CCRMA recording studio &middot; recording and mixing with help from Micha&euml;l Dooley</div>
           <audio data-peaks="0d5773c678281864219mnonkoypnsqkurspnronrqnurprplkmlkpssovsptsuuolllmpnkpmqnppnpquyvpwvqwvzzuqoqqqoqpmnlnmlnmmia5210000000000000000" controls preload="metadata">
             <source src="recordings/waterline.mp3" type="audio/mpeg">
